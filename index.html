@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="escuro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Texto Dividido e Líquido para Site</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Sora:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topo">
+    <div class="marca">
+      <span class="simbolo">T</span>
+      <span>Texto Dividido e Líquido<small>vitrine de efeitos para sites</small></span>
+    </div>
+    <button class="btn-tema" id="btnTema" type="button" aria-label="Alternar tema claro e escuro">
+      <span id="iconeTema">☀️</span><span id="textoTema">Tema claro</span>
+    </button>
+  </header>
+
+  <section class="hero">
+    <div class="hero-palavras">
+      <span class="palavra dividido" data-text="DIVIDIDO" style="--c1:#a78bfa;--abertura:20px;--vel:.5s">DIVIDIDO<span class="meio">se parte em duas</span></span>
+      <span class="palavra liquido degrade" data-text="LÍQUIDO" style="--c1:#22d3ee;--c2:#f472b6;--vel:1s">LÍQUIDO</span>
+    </div>
+    <p class="intro">Dois efeitos de título feitos só com CSS, sem JavaScript: a palavra que se parte em duas metades e a palavra que enche de cor como líquido. São <b id="totalModelos">20 modelos</b> prontos — passe o mouse (ou toque) para ver o efeito e copie o código de qualquer um.</p>
+    <p class="dica">dica: no celular, <b>toque na palavra</b> para ligar e desligar o efeito</p>
+  </section>
+
+  <div class="controles">
+    <div class="controles-linha">
+      <label class="busca">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="busca" type="search" placeholder="Buscar modelo ou palavra… ex.: neon, café, diagonal" aria-label="Buscar modelos">
+      </label>
+      <div class="filtros" role="group" aria-label="Filtrar por efeito">
+        <button class="filtro ativo" type="button" data-filtro="todos">Todos</button>
+        <button class="filtro" type="button" data-filtro="dividido">Texto dividido</button>
+        <button class="filtro" type="button" data-filtro="liquido">Texto líquido</button>
+      </div>
+    </div>
+    <p class="contador" id="contador"></p>
+  </div>
+
+  <main class="grade" id="grade" aria-live="polite"></main>
+
+  <section class="como" id="como-usar">
+    <h2>Como usar nos seus sites</h2>
+    <p class="sub">Cada modelo é um pacote completo e independente: um bloco <code>&lt;style&gt;</code> mais uma linha de HTML. Não precisa de biblioteca nem de JavaScript — funciona em qualquer página, inclusive nos projetos que você edita no VS Code.</p>
+    <div class="passos">
+      <div class="passo">
+        <div class="num">1</div>
+        <h3>Escolha e copie</h3>
+        <p>Passe o mouse sobre os cartões para testar o efeito e clique em <b>Copiar código</b> no modelo que gostar.</p>
+      </div>
+      <div class="passo">
+        <div class="num">2</div>
+        <h3>Cole no seu HTML</h3>
+        <p>Cole o pacote onde o título deve aparecer. Para trocar a palavra, mude o texto <b>e</b> o <code>data-text</code> — os dois precisam ser iguais.</p>
+      </div>
+      <div class="passo">
+        <div class="num">3</div>
+        <h3>Ajuste cor e ritmo</h3>
+        <p>As variáveis no topo do CSS controlam tudo: <code>--c1</code> e <code>--c2</code> são as cores, <code>--abertura</code> é o quanto o texto dividido abre e <code>--vel</code> é a velocidade.</p>
+      </div>
+    </div>
+    <div class="tecnica">
+      <article>
+        <h3>Como funciona o texto dividido</h3>
+        <p>O texto de verdade fica transparente. Duas cópias dele, vindas do atributo <code>data-text</code>, são recortadas com <code>clip-path: inset(...)</code> — uma mostra só a metade de cima, a outra só a de baixo. No hover, cada metade desliza para um lado e o meio se abre, revelando a palavra escondida entre elas.</p>
+      </article>
+      <article>
+        <h3>Como funciona o texto líquido</h3>
+        <p>A palavra aparece só no contorno, com <code>-webkit-text-stroke</code>. Por cima vai uma cópia cheia de cor, escondida por um <code>clip-path</code> fechado. No hover o recorte abre da esquerda para a direita e uma linha vertical acompanha a borda, dando a sensação de líquido enchendo as letras.</p>
+      </article>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Jonathan Fragoso<br>
+    Vitrine de efeitos de texto para sites — copie, ajuste as cores e use nos seus projetos.
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
